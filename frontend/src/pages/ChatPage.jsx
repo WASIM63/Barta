@@ -64,8 +64,18 @@ const ChatPage = () => {
 
   const handleAudioCall = () => {
     if (channel) {
-      const baseUrl =
-        import.meta.env.VITE_PUBLIC_URL || window.location.origin;
+      const envPublicUrl = import.meta.env.VITE_PUBLIC_URL;
+      const runtimeOrigin = window.location.origin;
+      const runtimeHost = window.location.hostname;
+      const isLocalhost = runtimeHost === "localhost" || runtimeHost === "127.0.0.1";
+
+      let baseUrl = isLocalhost
+        ? runtimeOrigin
+        : (envPublicUrl && envPublicUrl.trim()) || runtimeOrigin;
+
+      if (!isLocalhost && baseUrl && !/^https?:\/\//i.test(baseUrl)) {
+        baseUrl = `https://${baseUrl}`;
+      }
       const callUrl = `${baseUrl.replace(/\/$/, "")}/call/${channel.id}`;
       channel.sendMessage({
         text: `I've started an audio call. join me here:- ${callUrl}`,
