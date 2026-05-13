@@ -11,6 +11,7 @@ import {
   StreamVideo,
   StreamVideoClient,
   ToggleAudioPublishingButton,
+  ParticipantView,
   useCallStateHooks,
 } from "@stream-io/video-react-sdk";
 import "@stream-io/video-react-sdk/dist/css/styles.css";
@@ -208,6 +209,16 @@ const AudioOnlyCallContent = ({ authUser, onLeave }) => {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Render remote participants hidden to ensure audio is attached and played */}
+      <div className="hidden">
+        {remoteParticipants.map((participant) => (
+          <ParticipantView
+            key={participant.sessionId}
+            participant={participant}
+          />
+        ))}
       </div>
     </div>
   );
