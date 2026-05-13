@@ -1,0 +1,31 @@
+@import "stream-chat-react/dist/css/v2";
+@import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui" {
+   themes: all;
+}
+.str_chat__channel{
+   display: flex;
+   justify-content: center;
+   align-items:center ;
+   background:linear-gradient(to bottom, #c9e8c9, #b7e7bb);
+}
+.str_chat__container{
+   max-width: 1200 px;
+   width: 100%;
+   height: 70% !important;
+   margin: 0 auto !important;
+   border-radius: 8px;
+   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+   overflow: hidden;
+}
+.str_chat__list{
+   background-color: #ffffff;
+   padding: 12px;
+}
+.str_chat__list-notifications{
+   display: none;
+}
+.str_chat__message-input{
+   border-top: 1px solid #ddd;
+}
